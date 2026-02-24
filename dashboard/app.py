@@ -92,9 +92,39 @@ lift_high = 0.025958 - 0.016162
 # --------------------------------------------------
 st.sidebar.header("Business Assumptions")
 
-traffic = st.sidebar.slider("Monthly Users Exposed", 100000, 2000000, 588101, step=50000)
-aov = st.sidebar.slider("Average Order Value (₹)", 100, 5000, 1000, step=100)
-ad_spend = st.sidebar.slider("Monthly Ad Spend (₹)", 100000, 5000000, 1500000, step=100000)
+# traffic = st.sidebar.slider("Monthly Users Exposed", 100000, 2000000, 588101, step=50000)
+# aov = st.sidebar.slider("Average Order Value (₹)", 100, 5000, 1000, step=100)
+# ad_spend = st.sidebar.slider("Monthly Ad Spend (₹)", 100000, 5000000, 1500000, step=100000)
+
+traffic = st.sidebar.number_input(
+    "Monthly Users Exposed",
+    min_value=1000,
+    max_value=2000000,
+    value=588101,
+    step=50000
+)
+
+st.sidebar.caption(f"Selected: {traffic:,}")
+
+aov = st.sidebar.number_input(
+    "Average Order Value (₹)",
+    min_value=10,
+    max_value=5000,
+    value=1000,
+    step=100
+)
+
+st.sidebar.caption(f"Selected: ₹{aov:,}")
+
+ad_spend = st.sidebar.number_input(
+    "Monthly Ad Spend (₹)",
+    min_value=100000,
+    max_value=5000000,
+    value=1500000,
+    step=100000
+)
+
+st.sidebar.caption(f"Selected: ₹{ad_spend:,}")
 
 # --------------------------------------------------
 # Core Calculations
